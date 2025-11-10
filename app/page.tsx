@@ -1,63 +1,115 @@
 import Image from "next/image";
+import { Hero1 } from "../components/hero01";
+import { Hero2 } from "../components/hero02";
+import { Navbar1 } from "../components/navbar1";
+import LogoLoop from "@/components/LogoLoop";
+import {
+  SiBitcoin,
+  SiBinance,
+  SiLitecoin,
+  SiTether,
+  SiEthereum,
+} from "react-icons/si";
+import ScrollVelocity from "@/components/ScrollVelocity";
+import { Gallery6 } from "@/components/gallery6";
+
+const techLogos = [
+  { node: <SiBitcoin />, title: "Bitcoin", href: "https://react.dev" },
+  { node: <SiBinance />, title: "Binance", href: "https://nextjs.org" },
+  {
+    node: <SiLitecoin />,
+    title: "Litecoin",
+    href: "https://www.typescriptlang.org",
+  },
+  {
+    node: <SiTether />,
+    title: "Tether",
+    href: "https://tailwindcss.com",
+  },
+  {
+    node: <SiEthereum />,
+    title: "Ethereum",
+    href: "https://tailwindcss.com",
+  },
+];
+
+// Alternative with image sources
+const imageLogos = [
+  {
+    src: "/logos/company1.png",
+    alt: "Company 1",
+    href: "https://company1.com",
+  },
+  {
+    src: "/logos/company2.png",
+    alt: "Company 2",
+    href: "https://company2.com",
+  },
+  {
+    src: "/logos/company3.png",
+    alt: "Company 3",
+    href: "https://company3.com",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="flex min-h-screen w-screen flex-col font-sans overflow-x-hidden">
+      <div className="w-full fixed top-0 left-0 z-50 px-5 bg-background">
+        <Navbar1 />
+      </div>
+
+      <main className="flex flex-col items-center justify-center w-full px-5 space-y-16">
+        <div className="w-full pt-16">
+          <Hero1
+            heading="Welcome to Maxtrade!"
+            description="Yours Truly Crypto Currency Trading Platform
+            Trust Us, We Got Everything You Need to Tune-Up Your Money"
+            buttons={{
+              primary: {
+                text: "Get Started",
+                url: "#",
+              },
+              secondary: {
+                text: "Contact Us",
+                url: "#",
+              },
+            }}
+          />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="relative w-full overflow-hidden py-8">
+          <LogoLoop
+            logos={techLogos}
+            speed={80}
+            direction="left"
+            logoHeight={60}
+            gap={40}
+            pauseOnHover
+            scaleOnHover
+            ariaLabel="Technology partners"
+          />
+        </div>
+
+        <div className="w-full">
+          <Hero2
+            heading="Buy, and Trade Crypto"
+            description="Welcome to Pulse Trading Co., your trusted partner in the world of trading. At Pulse, we are committed to delivering exceptional trading experiences tailored to meet the diverse needs of our clientele. Founded by a team of seasoned financial experts and technology innovators, we offer cutting-edge tools and insightful market analysis designed to empower traders of all levels.
+
+            Join us at Pulse Trading Co. and experience trading that beats with the market’s rhythm!"
+          />
+        </div>
+
+        <ScrollVelocity
+          texts={[
+            "Trusted Security, Secure Systems,24/7 Support, Always Reliable",
+          ]}
+          velocity={50}
+          className="custom-scroll-text"
+        />
+
+        <div className="w-full">
+          <Gallery6 />
         </div>
       </main>
     </div>

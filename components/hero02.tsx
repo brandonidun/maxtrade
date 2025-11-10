@@ -1,0 +1,91 @@
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import SplitText from "./SplitText";
+
+interface Hero2Props {
+  badge?: string;
+  heading: string;
+  description: string;
+  buttons?: {
+    primary?: {
+      text: string;
+      url: string;
+    };
+    secondary?: {
+      text: string;
+      url: string;
+    };
+  };
+  image?: {
+    src: string;
+    alt: string;
+  };
+}
+
+const Hero2 = ({
+  badge,
+  heading = "Blocks Built With Shadcn & Tailwind",
+  description = "Finely crafted components built with React, Tailwind and Shadcn UI. Developers can copy and paste these blocks directly into their project.",
+  image = {
+    src: "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/placeholder-1.svg",
+    alt: "Hero section demo image showing interface components",
+  },
+  buttons,
+}: Hero2Props) => {
+  return (
+    <section className="py-32">
+      <div className="w-full">
+        <div className="grid items-center gap-8 lg:grid-cols-2">
+          <img
+            src={image.src}
+            alt={image.alt}
+            className="max-h-96 w-full rounded-md object-cover"
+          />
+          <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
+            {badge && (
+              <Badge variant="outline">
+                {badge}
+                <ArrowUpRight className="ml-2 size-4" />
+              </Badge>
+            )}
+
+            <SplitText
+              text={heading}
+              className="my-6 text-pretty text-4xl font-bold lg:text-6xl text-left"
+              delay={100}
+              duration={0.6}
+              ease="power3.out"
+              splitType="chars"
+              from={{ opacity: 0, y: 40 }}
+              to={{ opacity: 1, y: 0 }}
+              textAlign="left"
+              threshold={0.1}
+            />
+
+            <p className="text-muted-foreground mb-8 max-w-xl lg:text-xl text-base">
+              {description}
+            </p>
+            <div className="flex w-full flex-col justify-center gap-2 sm:flex-row lg:justify-start">
+              {buttons?.primary && (
+                <Button asChild className="w-full sm:w-auto">
+                  <a href={buttons?.primary.url}>{buttons.primary.text}</a>
+                </Button>
+              )}
+              {buttons?.secondary && (
+                <Button asChild variant="outline" className="w-full sm:w-auto">
+                  <a href={buttons?.secondary.url}>
+                    {buttons?.secondary.text}
+                    <ArrowRight className="size-4" />
+                  </a>
+                </Button>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export { Hero2 };
